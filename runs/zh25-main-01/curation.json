@@ -1,0 +1,26 @@
+{
+  "sft-train-128": {
+    "excluded": 769,
+    "kept": 234488
+  },
+  "sft-train-256": {
+    "excluded": 224,
+    "kept": 463101
+  },
+  "sft-train-384": {
+    "excluded": 22,
+    "kept": 509091
+  },
+  "sft-val-128": {
+    "excluded": 4,
+    "kept": 2492
+  },
+  "sft-val-256": {
+    "excluded": 3,
+    "kept": 4797
+  },
+  "sft-val-384": {
+    "excluded": 0,
+    "kept": 5195
+  }
+}

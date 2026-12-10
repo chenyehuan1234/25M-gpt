@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7e4d6">
+  <title>小话 Studio · 对话工作台</title>
+  <style>/* STUDIO_STYLE */</style>
+</head>
+<body>
+<template id="layout">
+<header class="bar"><div class="wrap bar-inner">
+  <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><b></b></span>小话 <em>Studio</em></div>
+  <nav aria-label="主导航"><button id="deskTab" class="nav-active"><i data-icon="grid"></i>工作台</button><button id="historyTab"><i data-icon="history"></i>会话记录</button></nav>
+  <div class="bar-end"><span id="health" role="status"><b></b>模型载入中</span><button id="settingsBtn" class="icon-btn" aria-label="模型与生成设置" title="模型与生成设置"><i data-icon="sliders"></i></button></div>
+</div></header>
+<main class="wrap">
+ <section class="heading">
+   <div><h1>对话工作台<span class="h-dot" aria-hidden="true"></span></h1><p><strong>小话 GPT</strong><span>/</span>25.3M 参数<span>/</span>384 token 上下文</p></div>
+   <button id="newBtn" class="button white"><i data-icon="plus"></i>新建会话</button>
+ </section>
+ <div class="top-grid">
+  <section class="panel composer" aria-labelledby="promptLabel">
+   <div class="panel-title"><h2><span class="title-icon yellow"><i data-icon="pencil"></i></span><label for="prompt" id="promptLabel">提示词</label></h2><span id="conversationName" class="muted ellip"></span></div>
+   <textarea id="prompt" maxlength="4000" rows="3" placeholder="说点什么，或让小话帮你想个点子…" aria-describedby="inputNote"></textarea>
+   <div class="quick"><button data-prompt="你好，我们聊聊天吧。">随便聊聊</button><button data-prompt="写一个关于橘猫和雨夜的小故事。">写个故事</button><button data-prompt="给一只橘猫起两个有趣的名字。">起个名字</button><span id="inputNote">Enter 发送 · Shift + Enter 换行</span></div>
+   <div class="controls"><div><div class="field-title">并发路数</div><div id="counts" class="segment" role="group" aria-label="并发路数"></div></div><div class="send-controls"><button type="button" id="follow" role="switch" aria-label="追问" aria-checked="true"><i aria-hidden="true"></i><span>追问开</span></button><button id="send" class="button primary"><i data-icon="play"></i><span>发送</span></button></div></div>
+  </section>
+  <section class="panel monitor" aria-labelledby="monitorTitle">
+   <div class="panel-title"><h2 id="monitorTitle"><span class="title-icon mint"><i data-icon="activity"></i></span>生成速览</h2><span class="state" id="runStatus"></span></div>
+   <div class="metrics"><div title="各路输出 token 相加，再除以整轮推理时间（含提示处理）"><span>总吞吐</span><p><strong id="rate">—</strong><small>tok/s</small></p></div><div><span>已生成</span><p><strong id="tokens">0</strong><small>tokens</small></p></div><div><span>用时</span><p><strong id="time">—</strong><small>s</small></p></div></div>
+   <div class="chart-label"><span><b></b>累计生成量</span><small>tokens</small></div>
+   <div class="plot"><canvas id="chart" aria-label="各路累计生成 token 数随时间变化" role="img"></canvas></div>
+  </section>
+ </div>
+ <section class="outputs" aria-labelledby="outTitle"><div class="output-head"><div><h2 id="outTitle">对话</h2><span id="laneCount" class="count-badge"></span></div><button id="copyAll" class="text-btn"><i data-icon="copy"></i>复制最新回答</button></div>
+  <div id="cards" class="cards"></div>
+ </section>
+</main>
+<footer class="wrap footer"><span class="mini-mark"></span><span>小话 Studio</span><span class="foot-dot">·</span><span>本机推理</span><span id="runtime" class="footer-runtime"></span></footer>
+<dialog id="historyDialog"><div class="dialog-head"><h2>会话记录</h2><button class="icon-btn close" aria-label="关闭"><i data-icon="x"></i></button></div><p class="dialog-note">保存在当前浏览器中。可切换会话查看独立的上下文。</p><div id="historyList"></div><button class="button primary full" id="newFromHistory"><i data-icon="plus"></i>新建会话</button></dialog>
+<dialog id="settingsDialog"><div class="dialog-head"><h2>模型与生成设置</h2><button class="icon-btn close" aria-label="关闭"><i data-icon="x"></i></button></div>
+ <div class="model-box"><span class="title-icon mint"><i data-icon="chip"></i></span><div><small>当前权重</small><strong id="modelName"></strong></div></div>
+ <div class="settings-row"><label for="backend">推理设备</label><select id="backend"><option value="auto">自动（优先显卡）</option><option value="cpu">CPU</option></select></div>
+ <p class="dialog-note" id="deviceDetail" role="status"></p>
+ <div class="settings-row"><label for="temperature">采样温度</label><input id="temperature" type="range" min="0" max="1.5" step="0.05"><output id="tempValue" for="temperature"></output></div>
+ <div class="settings-row"><label for="maxNew">回复上限</label><select id="maxNew"><option value="64">64 tokens</option><option value="112">112 tokens</option><option value="192">192 tokens</option><option value="320">320 tokens</option><option value="512">512 tokens</option></select></div>
+ <p class="dialog-note">超过上下文后仅保留最近 384 个位置。温度为 0 时各路使用相同的贪心解码。</p>
+ <div class="model-actions"><button id="openFile" class="button white"><i data-icon="folder"></i>载入权重</button><input type="file" id="file" accept=".pt" hidden><button id="exportBtn" class="button white"><i data-icon="download"></i>导出离线网页</button></div>
+ <p class="dialog-note">支持本项目的 BF16 .pt 文件。导出包含当前模型，聊天记录仅留在此浏览器。</p>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</template>
+<div id="app"></div>
+<!-- STUDIO_ASSETS -->
+</body></html>

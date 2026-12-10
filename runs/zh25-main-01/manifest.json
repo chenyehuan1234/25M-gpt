@@ -1,0 +1,53 @@
+{
+  "sample": false,
+  "sources": {
+    "tokenizer.json": [
+      "https://huggingface.co/jingyaogong/MiniMind2-Small/resolve/8c0c0de640cd532fee03d329b95a58c56591b5bc/tokenizer.json",
+      "d98595c6aef70d95f72748582fb9b4f53d76dd58c1ae1dd702ad7c84e1caf5e4"
+    ],
+    "pretrain_hq.jsonl": [
+      "https://huggingface.co/datasets/jingyaogong/minimind_dataset/resolve/cf95b1bc2fc90c32d3b5455f627a20bc43fd3db7/pretrain_hq.jsonl",
+      "9801b0d2210c61c2e4bc130f6dc4b3c870698a88d04af8f103c23dd5f0ce2440"
+    ],
+    "sft_mini_512.jsonl": [
+      "https://huggingface.co/datasets/jingyaogong/minimind_dataset/resolve/cf95b1bc2fc90c32d3b5455f627a20bc43fd3db7/sft_mini_512.jsonl",
+      "475039fa9b80ad365bc23d837b1a7695c7c680d950713a91359621fbb7607852"
+    ],
+    "10why_final.jsonl": [
+      "https://huggingface.co/datasets/m-a-p/COIG-CQIA/resolve/8b55868c6168adf86c30e7ca0f782cca1c514297/wiki/10why_final.jsonl",
+      null
+    ],
+    "zhihu_score9.jsonl": [
+      "https://huggingface.co/datasets/m-a-p/COIG-CQIA/resolve/8b55868c6168adf86c30e7ca0f782cca1c514297/zhihu/zhihu_score9.0-10_clean_v10.jsonl",
+      null
+    ]
+  },
+  "stats": {
+    "pretrain_hq.jsonl": {
+      "source_rows": 1413103,
+      "train_tokens": 435718844,
+      "val_tokens": 4351652
+    },
+    "sft_mini_512.jsonl": {
+      "source_rows": 1214724,
+      "train_tokens": 273276122,
+      "train_targets": 212792034,
+      "train_examples": 1207365,
+      "val_tokens": 2812625,
+      "val_targets": 2185424,
+      "val_examples": 12491
+    },
+    "10why_final.jsonl": {
+      "source_rows": 196,
+      "train_tokens": 46625,
+      "train_targets": 43094,
+      "train_examples": 160
+    },
+    "zhihu_score9.jsonl": {
+      "source_rows": 2561,
+      "train_tokens": 58604,
+      "train_targets": 52331,
+      "train_examples": 170
+    }
+  }
+}

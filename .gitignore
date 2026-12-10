@@ -1,0 +1,15 @@
+__pycache__/
+.venv/
+.idea/
+data/
+runs/
+archive/
+figures/
+studio/release/
+studio/preview.png
+*.pt
+*.pth
+*.safetensors
+*.ckpt
+.env
+.env.*
