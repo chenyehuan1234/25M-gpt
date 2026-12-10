@@ -24,6 +24,8 @@ python chat.py --prompt "你好，我们聊聊天吧。" --details
 
 ## 模型结构
 
+![模型从分词到下一词元的整体架构与参数分布](runs/zh25-main-01/figures/report/09-模型整体架构.png)
+
 | 项目 | 配置 |
 | --- | --- |
 | 参数量 | 25,305,600 |
@@ -35,6 +37,10 @@ python chat.py --prompt "你好，我们聊聊天吧。" --details
 | 推理格式 | PyTorch BF16 检查点，浏览器内置 WebGPU 和 WASM 引擎 |
 
 GQA 减少了 KV 缓存所需的键值头数量，共享嵌入节省了一份词表矩阵。模型使用 MiniMind2-Small 的分词器，模型参数从随机初始化开始训练。浏览器端先按共享提示复用 KV 缓存，再对并发分支做批量解码。
+
+![单个解码层的注意力、SwiGLU 与残差连接](runs/zh25-main-01/figures/report/10-解码层结构.png)
+
+[下载两张架构图的高清 PNG 和矢量 SVG](https://github.com/chenyehuan1234/25M-gpt/releases/latest/download/xiaohua-architecture.zip)
 
 ## 正式训练
 
@@ -90,7 +96,7 @@ python fetch.py --run-id zh25-repro-01
 
 已有的 `python run_experiment.py --collect-only` 可收集同账号下的 `zh25-main-01`。通过 `--export-dir` 可指定一个额外备份目录。
 
-**重画图表。** 仅根据日志画损失与吞吐时，可运行 `python figures.py --runs runs/zh25-main-01 --logs-only`。用 `python prepare.py` 和 `python curate.py data/full` 准备正式分词语料后，运行 `python training_report.py` 重建本页图表。
+**重画图表。** 仅根据日志画损失与吞吐时，可运行 `python figures.py --runs runs/zh25-main-01 --logs-only`。用 `python prepare.py` 和 `python curate.py data/full` 准备正式分词语料后，运行 `python training_report.py` 重建实验图表。运行 `python architecture_figures.py` 重建两张架构图。
 
 ## 代码地图
 
